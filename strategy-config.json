@@ -1,0 +1,361 @@
+{
+  "system": {
+    "name": "Intelligent Mutual Fund Investment Strategy",
+    "version": "1.0.0",
+    "author": "Quantitative Investment Research",
+    "framework": "Shankarnath K + Advanced Quantitative Screening",
+    "timezone": "Asia/Kolkata",
+    "currency": "INR"
+  },
+  "email": {
+    "enabled": true,
+    "recipient_email": "paras.m.parmar@gmail.com",
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "${SENDER_EMAIL}",
+    "sender_password": "${SENDER_PASSWORD}",
+    "use_tls": true,
+    "subject_prefix": "Daily Mutual Fund Screening Report",
+    "send_time": "09:30",
+    "send_time_timezone": "Asia/Kolkata"
+  },
+  "schedule": {
+    "frequency": "daily",
+    "time": "09:30",
+    "timezone": "Asia/Kolkata",
+    "skip_weekends": true,
+    "skip_holidays_india": true
+  },
+  "investment_framework": {
+    "safety_cushion": {
+      "enabled": true,
+      "emergency_fund_months": 12,
+      "recommended_debt_allocation": "30-40%",
+      "debt_fund_types": [
+        "Liquid Funds",
+        "Short-Duration Debt",
+        "Low-Risk Bonds"
+      ]
+    },
+    "equity_grid": {
+      "enabled": true,
+      "type": "3x3_grid",
+      "structure": {
+        "large_cap": {
+          "value": 5,
+          "growth": 5,
+          "blend": 5
+        },
+        "mid_cap": {
+          "value": 5,
+          "growth": 5,
+          "blend": 5
+        },
+        "small_cap": {
+          "value": 3,
+          "growth": 3,
+          "blend": 3
+        }
+      },
+      "total_allocation_pct": 70,
+      "unit": "percent_of_equity_portion"
+    },
+    "stp_strategy": {
+      "enabled": true,
+      "deployment_method": "Systematic Transfer Plan",
+      "duration_months": 12,
+      "initial_debt_investment": true,
+      "monthly_equity_transfer": true,
+      "use_case": "Lump-sum investments"
+    },
+    "sector_rotation": {
+      "enabled": true,
+      "frequency": "monthly",
+      "economic_cycle_phases": [
+        "expansion",
+        "peak",
+        "contraction",
+        "trough"
+      ],
+      "current_phase": "mid-cycle_expansion",
+      "preferred_sectors_2026": [
+        "consumption",
+        "banking_finance",
+        "defense",
+        "infrastructure",
+        "renewable_energy"
+      ]
+    }
+  },
+  "screener": {
+    "enabled": true,
+    "universe": {
+      "min_fund_size_cr": 50,
+      "min_fund_manager_tenure_years": 2,
+      "min_performance_history_months": 36,
+      "include_categories": [
+        "Large-cap Equity",
+        "Multi-cap Equity",
+        "Mid-cap Equity",
+        "Balanced Advantage",
+        "Hybrid Equity",
+        "Debt Funds",
+        "Liquid Funds"
+      ]
+    },
+    "primary_filters": {
+      "min_3year_returns_pct": 8.0,
+      "max_expense_ratio_pct": 0.75,
+      "min_sharpe_ratio": 0.5,
+      "max_portfolio_concentration_top10": 50,
+      "min_aum_cr": 100,
+      "prefer_zero_exit_load": true,
+      "sortino_ratio_threshold": 0.8
+    },
+    "secondary_filters": {
+      "min_1year_returns_pct": 5.0,
+      "min_5year_returns_pct": 10.0,
+      "max_standard_deviation_pct": 18.0,
+      "min_fund_manager_tenure_years": 3,
+      "portfolio_pe_ratio_range": {
+        "min": 15,
+        "max": 28
+      },
+      "portfolio_pb_ratio_range": {
+        "min": 1.5,
+        "max": 4.5
+      },
+      "dividend_yield_min_pct": 1.5
+    },
+    "scoring_criteria": {
+      "returns_weight": 0.25,
+      "risk_adjusted_weight": 0.25,
+      "expense_ratio_weight": 0.15,
+      "fund_quality_weight": 0.15,
+      "momentum_weight": 0.10,
+      "value_weight": 0.10
+    },
+    "output_config": {
+      "top_n_funds": 10,
+      "include_columns": [
+        "fund_name",
+        "amc",
+        "category",
+        "returns_1y_pct",
+        "returns_3y_cagr_pct",
+        "returns_5y_cagr_pct",
+        "expense_ratio_pct",
+        "aum_cr",
+        "sharpe_ratio",
+        "sortino_ratio",
+        "downside_deviation_pct",
+        "portfolio_pe",
+        "portfolio_pb",
+        "dividend_yield_pct",
+        "fund_manager_tenure",
+        "exit_load",
+        "top_3_sectors",
+        "quality_score",
+        "momentum_score",
+        "value_score",
+        "valuation_vs_index",
+        "recommendation",
+        "confidence_score",
+        "risk_rating",
+        "minimum_investment",
+        "lock_in_period"
+      ]
+    }
+  },
+  "sentiment_analysis": {
+    "enabled": true,
+    "components": {
+      "geopolitical_risk": {
+        "enabled": true,
+        "sources": [
+          "Reuters",
+          "Bloomberg",
+          "FT"
+        ],
+        "weight": 0.15
+      },
+      "macroeconomic_indicators": {
+        "enabled": true,
+        "tracked_indicators": [
+          "gdp_growth",
+          "inflation_rate",
+          "interest_rates",
+          "unemployment_rate",
+          "currency_trends"
+        ],
+        "weight": 0.25
+      },
+      "domestic_policy": {
+        "enabled": true,
+        "tracked": [
+          "budget_announcements",
+          "rbi_decisions",
+          "government_schemes",
+          "regulatory_changes"
+        ],
+        "weight": 0.20
+      },
+      "market_sentiment": {
+        "enabled": true,
+        "indicators": [
+          "vix_equivalent",
+          "breadth_indicators",
+          "put_call_ratio",
+          "credit_spread"
+        ],
+        "weight": 0.20
+      },
+      "sectoral_momentum": {
+        "enabled": true,
+        "analysis_type": "relative_strength",
+        "weight": 0.20
+      }
+    },
+    "sentiment_scoring": {
+      "scale": "1_to_10",
+      "thresholds": {
+        "bullish": 7.0,
+        "neutral": 4.0,
+        "bearish": 3.0
+      }
+    }
+  },
+  "backtesting": {
+    "enabled": true,
+    "period": {
+      "start_date": "2015-01-01",
+      "end_date": "2025-12-31",
+      "duration_years": 10
+    },
+    "metrics": [
+      "cagr",
+      "sharpe_ratio",
+      "sortino_ratio",
+      "max_drawdown",
+      "win_rate",
+      "best_month",
+      "worst_month",
+      "recovery_time",
+      "calmar_ratio"
+    ],
+    "benchmarks": [
+      "nifty_50",
+      "nifty_100",
+      "sensex"
+    ],
+    "rebalancing_frequency": "quarterly"
+  },
+  "data_sources": {
+    "mutual_fund_data": {
+      "primary": "AMFI",
+      "secondary": [
+        "Value_Research",
+        "Moneycontrol",
+        "CRISIL",
+        "Individual_AMCs"
+      ]
+    },
+    "market_data": {
+      "indices": [
+        "NSE",
+        "BSE"
+      ],
+      "rates": "RBI",
+      "economic_data": [
+        "World_Bank",
+        "IMF",
+        "MOSPI"
+      ]
+    },
+    "news_sentiment": {
+      "sources": [
+        "Economic_Times",
+        "Hindu_Business_Line",
+        "CNBC_TV18",
+        "Reuters",
+        "Bloomberg"
+      ]
+    }
+  },
+  "report_generation": {
+    "format": "html_email",
+    "sections": [
+      "market_overview",
+      "sentiment_analysis",
+      "sector_rotation_recommendation",
+      "top_screened_funds_table",
+      "stp_deployment_suggestion",
+      "portfolio_rebalancing_alert",
+      "risk_warning",
+      "performance_summary",
+      "disclaimer"
+    ],
+    "table_format": "responsive_html",
+    "include_charts": false
+  },
+  "risk_management": {
+    "portfolio_concentration_limit_pct": 25,
+    "single_fund_max_allocation_pct": 15,
+    "sector_concentration_limit_pct": 40,
+    "market_cap_allocation": {
+      "large_cap_min_pct": 40,
+      "mid_cap_range_pct": [
+        20,
+        40
+      ],
+      "small_cap_max_pct": 20
+    },
+    "debt_equity_ratio": {
+      "conservative": {
+        "debt": 60,
+        "equity": 40
+      },
+      "moderate": {
+        "debt": 40,
+        "equity": 60
+      },
+      "aggressive": {
+        "debt": 30,
+        "equity": 70
+      }
+    }
+  },
+  "alerts": {
+    "extreme_volatility": true,
+    "fund_downgrade": true,
+    "fund_manager_change": true,
+    "sector_concentration_breach": true,
+    "performance_deterioration": true,
+    "expense_ratio_increase": true
+  },
+  "compliance": {
+    "sebi_compliant": true,
+    "disclaimer_required": true,
+    "disclaimer_text": "This is an educational tool for research assistance only. NOT personalized investment advice. Consult a financial advisor before investing.",
+    "performance_attribution": true,
+    "fee_transparency": true
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/mutual_fund_strategy.log",
+    "rotation": "daily",
+    "retention_days": 30
+  },
+  "notes": {
+    "investment_philosophy": "Structured, disciplined, long-term wealth accumulation through systematic diversification and sector rotation",
+    "key_principles": [
+      "Time + Capital + Returns = Wealth",
+      "Safety Cushion First",
+      "Systematic Asset Allocation",
+      "Emotional Discipline",
+      "Regular Rebalancing"
+    ],
+    "ideal_holding_period_years": 5,
+    "minimum_investment_horizon_years": 3
+  }
+}
